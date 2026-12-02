@@ -43,7 +43,7 @@
             box-shadow: 0 28px 60px -15px rgba(2, 8, 23, 0.9);
         }
 
-        /* Kartu Dashboard Utama (Rounded App Card Style seperti Gambar Referensi) */
+        /* Kartu Dashboard Utama */
         .dark-card {
             background-color: #0b1b3a;
             border: 1px solid #1a3365;
@@ -55,18 +55,38 @@
             border: 1px solid #162c56;
         }
 
-        /* Hero Virtual Card Gradient seperti Kartu Utama di Gambar */
+        /* Hero Virtual Card Gradient */
         .hero-balance-card {
             background: linear-gradient(135deg, #102a5c 0%, #1d4ed8 52%, #0284c7 100%);
             border: 1px solid rgba(56, 189, 248, 0.45);
             box-shadow: 0 20px 45px -12px rgba(2, 132, 199, 0.35);
         }
 
-        /* Banner Highlight Gradient seperti "Your Credit Limit" di Gambar */
+        /* Banner Highlight Gradient */
         .highlight-banner-card {
             background: linear-gradient(135deg, #0f295c 0%, #1e40af 55%, #0369a1 100%);
             border: 1px solid rgba(56, 189, 248, 0.38);
             box-shadow: 0 14px 30px -10px rgba(3, 105, 161, 0.4);
+        }
+
+        /* Bottom Navigation Bar Mobile (Sesuai Gambar Referensi) */
+        .mobile-bottom-nav {
+            background: linear-gradient(180deg, rgba(13, 32, 68, 0.96) 0%, rgba(7, 19, 41, 0.99) 100%);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-top: 1px solid rgba(56, 189, 248, 0.25);
+            box-shadow: 0 -12px 35px -8px rgba(2, 8, 23, 0.9);
+        }
+
+        /* Tombol Bulat Tengah Bottom Nav */
+        .nav-center-orb {
+            background: linear-gradient(135deg, #38bdf8 0%, #2563eb 55%, #1d4ed8 100%);
+            box-shadow: 0 8px 24px rgba(56, 189, 248, 0.48), 0 0 0 4px #071329;
+        }
+        .nav-center-orb.active-gold {
+            background: linear-gradient(135deg, #facc15 0%, #f59e0b 100%);
+            color: #07142b;
+            box-shadow: 0 8px 26px rgba(250, 204, 21, 0.52), 0 0 0 4px #071329;
         }
 
         /* Input & Select Dark Navy Theme */
@@ -105,7 +125,7 @@
         }
     </style>
 </head>
-<body class="min-h-screen pb-16">
+<body class="min-h-screen pb-28 md:pb-16">
 
     <!-- ========================================== -->
     <!-- MODAL LOGIN / SETUP USAHA                  -->
@@ -158,27 +178,27 @@
     </div>
 
     <!-- ========================================== -->
-    <!-- APP TOP BAR (GAYA HEADER LAYAR REFERENSI)  -->
+    <!-- APP TOP BAR                                -->
     <!-- ========================================== -->
     <nav class="bg-[#061126]/95 backdrop-blur-md border-b border-[#172e59] text-white sticky top-0 z-40">
         <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
-            <!-- Tombol Avatar Profil Bulat di Kiri seperti Gambar -->
+            <!-- Tombol Avatar Profil Bulat di Kiri -->
             <button onclick="gantiProfilUsaha()" title="Ganti Profil Usaha" class="w-10 h-10 rounded-full bg-[#102754] hover:bg-[#173673] border border-[#38bdf8]/40 flex items-center justify-center text-[#facc15] shadow-sm transition shrink-0">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
                     <path fill-rule="evenodd" d="M7.5 6a4.5 4.5 0 119 0 4.5 4.5 0 01-9 0zM3.751 20.105a8.25 8.25 0 0116.498 0 .75.75 0 01-.437.695A18.683 18.683 0 0112 22.5c-2.786 0-5.433-.608-7.812-1.7a.75.75 0 01-.437-.695z" clip-rule="evenodd" />
                 </svg>
             </button>
 
-            <!-- Judul Aplikasi & Nama Usaha Terpusat di Tengah seperti Gambar -->
+            <!-- Judul Aplikasi & Nama Usaha Terpusat di Tengah -->
             <div class="text-center flex-1 min-w-0">
                 <div class="flex items-center justify-center gap-2">
                     <h1 class="text-lg md:text-xl font-bold tracking-widest font-orbitron text-[#facc15]">FinTrack</h1>
-                    <span id="badge-usaha" class="bg-[#102754] text-[#38bdf8] border border-[#38bdf8]/35 text-[11px] px-2.5 py-0.5 rounded-full font-semibold truncate max-w-[160px] sm:max-w-xs">Usaha UMKM</span>
+                    <span id="badge-usaha" class="bg-[#102754] text-[#38bdf8] border border-[#38bdf8]/35 text-[11px] px-2.5 py-0.5 rounded-full font-semibold truncate max-w-[155px] sm:max-w-xs">Usaha UMKM</span>
                 </div>
                 <p id="sapaan-user" class="text-[11px] text-slate-300 mt-0.5 truncate">Overview of your financial performance</p>
             </div>
 
-            <!-- Tombol Kontrol / Reset di Kanan seperti Ikon Sliders pada Gambar -->
+            <!-- Tombol Kontrol / Reset di Kanan -->
             <div class="flex items-center gap-1.5 shrink-0">
                 <button onclick="gantiProfilUsaha()" class="hidden sm:inline-flex text-xs bg-[#0f234a] hover:bg-[#163266] text-slate-100 border border-[#244685] px-3 py-2 rounded-full transition">
                     👤 Profil
@@ -191,16 +211,17 @@
         </div>
     </nav>
 
-    <main class="max-w-6xl mx-auto px-4 mt-6">
+    <main class="max-w-6xl mx-auto px-4 mt-5 md:mt-6">
         
         <!-- ======================================================= -->
-        <!-- HERO VIRTUAL CARD & RINGKASAN SALDO (GAYA SCREEN 1 & 2) -->
+        <!-- HERO VIRTUAL CARD & RINGKASAN SALDO (BERANDA MOBILE)    -->
+        <!-- Di HP: Hanya muncul di tab Beranda (sampai garis merah) -->
+        <!-- Di Web Desktop: Selalu tampil rapi di bagian atas       -->
         <!-- ======================================================= -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-6 items-stretch">
+        <div id="sec-beranda" class="grid grid-cols-1 lg:grid-cols-12 gap-4 md:gap-5 mb-2 md:mb-6 items-stretch">
             
-            <!-- Kartu Utama Saldo Bersih (Bergaya Kartu Virtual Biru di Screen 1) -->
-            <div class="lg:col-span-5 hero-balance-card rounded-[28px] p-6 relative overflow-hidden flex flex-col justify-between min-h-[185px]">
-                <!-- Aksen Lingkaran Transparan di Kanan Bawah seperti Logo Kartu di Gambar -->
+            <!-- Kartu Utama Saldo Bersih -->
+            <div class="lg:col-span-5 hero-balance-card rounded-[28px] p-5 md:p-6 relative overflow-hidden flex flex-col justify-between min-h-[165px] md:min-h-[185px]">
                 <div class="flex justify-between items-center">
                     <div class="flex items-center gap-2 text-xs font-semibold tracking-widest text-sky-100/90">
                         <span>••••</span>
@@ -210,7 +231,7 @@
                     <span class="text-[10px] bg-[#facc15] text-[#07142b] px-2.5 py-0.5 rounded-full font-bold shadow-sm">Safe & Healthy</span>
                 </div>
 
-                <div class="my-4">
+                <div class="my-3 md:my-4">
                     <p class="text-xs font-medium text-sky-100/80">Saldo Bersih (Kas)</p>
                     <h2 id="saldo-akhir" class="text-3xl md:text-4xl font-bold text-white tracking-tight mt-1">Rp 0</h2>
                 </div>
@@ -228,12 +249,12 @@
                 </div>
             </div>
 
-            <!-- Kanan: 3 Kartu Kategori Metrik & Tombol Aksi Cepat (Bergaya Screen 1 & 2) -->
+            <!-- Kanan: 3 Kartu Kategori Metrik (Batas Garis Merah di Mobile) -->
             <div class="lg:col-span-7 flex flex-col justify-between gap-4">
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 flex-1">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 md:gap-4 flex-1">
                     <!-- Total Pemasukan -->
-                    <div class="dark-card p-5 rounded-[26px] flex flex-col justify-between">
-                        <div class="flex items-center justify-between mb-3">
+                    <div class="dark-card p-4 md:p-5 rounded-[26px] flex flex-col justify-between">
+                        <div class="flex items-center justify-between mb-2.5 md:mb-3">
                             <span class="w-10 h-10 rounded-2xl bg-[#102754] border border-[#38bdf8]/35 flex items-center justify-center text-base text-[#38bdf8]">💵</span>
                             <span class="text-[10px] bg-sky-950/90 text-[#38bdf8] border border-sky-600/40 px-2.5 py-0.5 rounded-full font-semibold">↑ Masuk</span>
                         </div>
@@ -244,8 +265,8 @@
                     </div>
 
                     <!-- Total Pengeluaran -->
-                    <div class="dark-card p-5 rounded-[26px] flex flex-col justify-between">
-                        <div class="flex items-center justify-between mb-3">
+                    <div class="dark-card p-4 md:p-5 rounded-[26px] flex flex-col justify-between">
+                        <div class="flex items-center justify-between mb-2.5 md:mb-3">
                             <span class="w-10 h-10 rounded-2xl bg-rose-950/80 border border-rose-700/40 flex items-center justify-center text-base text-rose-400">🛒</span>
                             <span class="text-[10px] bg-rose-950/90 text-rose-400 border border-rose-700/40 px-2.5 py-0.5 rounded-full font-semibold">↓ Keluar</span>
                         </div>
@@ -256,8 +277,8 @@
                     </div>
 
                     <!-- Total Piutang (Kasbon) -->
-                    <div class="dark-card p-5 rounded-[26px] flex flex-col justify-between">
-                        <div class="flex items-center justify-between mb-3">
+                    <div class="dark-card p-4 md:p-5 rounded-[26px] flex flex-col justify-between">
+                        <div class="flex items-center justify-between mb-2.5 md:mb-3">
                             <span class="w-10 h-10 rounded-2xl bg-amber-950/80 border border-amber-600/40 flex items-center justify-center text-base text-[#facc15]">📒</span>
                             <span class="text-[10px] bg-amber-950/90 text-amber-300 border border-amber-600/40 px-2.5 py-0.5 rounded-full font-semibold">Piutang</span>
                         </div>
@@ -268,8 +289,8 @@
                     </div>
                 </div>
 
-                <!-- Bar Tombol Aksi Cepat (Bergaya Bar "Transfer | ↓ | +" di bawah kartu Screen 1) -->
-                <div class="dark-card px-4 py-3 rounded-[24px] flex flex-wrap items-center justify-between gap-2.5">
+                <!-- Bar Tombol Aksi Cepat (Hanya Tampil di Web Desktop agar Mobile berhenti tepat di garis merah) -->
+                <div class="hidden md:flex dark-card px-4 py-3 rounded-[24px] flex-wrap items-center justify-between gap-2.5">
                     <div class="flex items-center gap-2">
                         <button onclick="pindahTab('berdagang')" class="btn-neon text-xs font-bold px-5 py-2.5 rounded-full transition flex items-center gap-1.5">
                             <span>⚡</span> Kasir Cepat
@@ -281,15 +302,15 @@
                             📦
                         </button>
                     </div>
-                    <span class="text-[11px] text-slate-300 hidden sm:inline">Pilih menu navigasi di bawah untuk mengelola usaha</span>
+                    <span class="text-[11px] text-slate-300">Pilih menu navigasi di bawah untuk mengelola usaha</span>
                 </div>
             </div>
         </div>
 
         <!-- ======================================================= -->
-        <!-- SEGMENTED PILL TAB NAVIGATION (GAYA SCREEN 2)           -->
+        <!-- SEGMENTED PILL TAB NAVIGATION (KHUSUS WEB DESKTOP)      -->
         <!-- ======================================================= -->
-        <div class="dark-card p-1.5 rounded-full mb-6 flex overflow-x-auto no-scrollbar gap-1.5">
+        <div class="hidden md:flex dark-card p-1.5 rounded-full mb-6 overflow-x-auto no-scrollbar gap-1.5">
             <button onclick="pindahTab('berdagang')" id="tab-btn-berdagang" class="tab-btn flex-1 bg-[#112854] text-[#facc15] border border-[#facc15]/40 px-4 py-2.5 rounded-full shadow-sm whitespace-nowrap transition font-bold text-xs text-center">
                 🛒 1. Mode Berdagang & Kalkulator
             </button>
@@ -307,11 +328,11 @@
         <!-- ========================================== -->
         <!-- TAB 1: MODE BERDAGANG (KASIR + & KALKULATOR) -->
         <!-- ========================================== -->
-        <section id="sec-berdagang" class="space-y-6">
+        <section id="sec-berdagang" class="hidden md:block space-y-6">
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 
                 <!-- Kiri: Tombol Tap + Penjualan Harian -->
-                <div class="lg:col-span-2 dark-card p-6 rounded-[28px]">
+                <div class="lg:col-span-2 dark-card p-5 md:p-6 rounded-[28px]">
                     <div class="flex flex-wrap justify-between items-center border-b border-[#1a3365] pb-4 mb-4 gap-2">
                         <div>
                             <h3 class="text-base font-bold text-white">⚡ Kasir Cepat (Tekan + Saat Pembeli Beli)</h3>
@@ -340,7 +361,7 @@
                         <!-- Diisi oleh JS -->
                     </div>
 
-                    <!-- Panel Total Penjualan Sementara & Tombol Tutup Buku (Gaya Banner Highlight Screen 2) -->
+                    <!-- Panel Total Penjualan Sementara & Tombol Tutup Buku -->
                     <div class="highlight-banner-card rounded-[24px] p-5 flex flex-col sm:flex-row justify-between items-center gap-4">
                         <div>
                             <span class="text-xs text-sky-100/85 font-medium">Total Penjualan Tercatat Saat Ini:</span>
@@ -388,7 +409,7 @@
                 </div>
 
                 <!-- Kanan: Kalkulator Dagang & Hitung Kembalian -->
-                <div class="dark-card p-6 rounded-[28px] flex flex-col justify-between">
+                <div class="dark-card p-5 md:p-6 rounded-[28px] flex flex-col justify-between">
                     <div>
                         <h3 class="text-base font-bold text-white border-b border-[#1a3365] pb-3 mb-3">🧮 Kalkulator & Hitung Kembalian</h3>
                         
@@ -464,8 +485,8 @@
         <section id="sec-stok" class="hidden space-y-6">
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 
-                <!-- Form Tambah Bahan Baku Sendiri (Gaya Form Screen 3) -->
-                <div class="dark-card p-6 rounded-[28px] h-fit">
+                <!-- Form Tambah Bahan Baku Sendiri -->
+                <div class="dark-card p-5 md:p-6 rounded-[28px] h-fit">
                     <h3 class="text-base font-bold text-white mb-1 border-b border-[#1a3365] pb-3">📦 Tambah Item Bahan / Stok</h3>
                     <p class="text-xs text-slate-300 mb-4 mt-2">Sesuaikan bahan baku dengan kebutuhan usaha Anda (Buah, Gas, Cup, Beras, Kopi, dll).</p>
 
@@ -495,7 +516,7 @@
                 </div>
 
                 <!-- Daftar Stok Bahan Baku -->
-                <div class="lg:col-span-2 dark-card p-6 rounded-[28px]">
+                <div class="lg:col-span-2 dark-card p-5 md:p-6 rounded-[28px]">
                     <div class="flex justify-between items-center mb-4 border-b border-[#1a3365] pb-3">
                         <div>
                             <h3 class="text-base font-bold text-white">Daftar Stok Bahan Usaha Anda</h3>
@@ -517,8 +538,8 @@
         <section id="sec-kasbon" class="hidden space-y-6">
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 
-                <!-- Form Catat Kasbon (Gaya Form Screen 3) -->
-                <div class="dark-card p-6 rounded-[28px] h-fit">
+                <!-- Form Catat Kasbon -->
+                <div class="dark-card p-5 md:p-6 rounded-[28px] h-fit">
                     <h3 class="text-base font-bold text-white mb-1 border-b border-[#1a3365] pb-3">📒 Catat Kasbon / Hutang Pelanggan</h3>
                     <p class="text-xs text-slate-300 mb-4 mt-2">Catat pembeli yang ambil barang dulu dan bayar belakangan.</p>
 
@@ -542,7 +563,7 @@
                 </div>
 
                 <!-- Tabel Daftar Kasbon -->
-                <div class="lg:col-span-2 dark-card p-6 rounded-[28px]">
+                <div class="lg:col-span-2 dark-card p-5 md:p-6 rounded-[28px]">
                     <h3 class="text-base font-bold text-white mb-1 border-b border-[#1a3365] pb-3">Daftar Pelanggan Belum Lunas</h3>
                     <p class="text-xs text-slate-300 mb-4 mt-2">Saat pelanggan membayar, klik tombol <b>"✅ Lunas"</b> agar uangnya otomatis masuk ke Jurnal Pemasukan.</p>
 
@@ -572,11 +593,11 @@
         <!-- ========================================== -->
         <section id="sec-jurnal" class="hidden space-y-6">
             
-            <!-- Grafik Cash Flow Trend (Kiri - Gaya Screen 2) & Add New Transaction (Kanan - Gaya Screen 3) -->
+            <!-- Grafik Cash Flow Trend (Kiri) & Add New Transaction (Kanan) -->
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 
-                <!-- Grafik Keuangan bergaya "History / Cash Flow Trend" Screen 2 -->
-                <div class="dark-card p-6 rounded-[28px] lg:col-span-2 flex flex-col justify-between">
+                <!-- Grafik Keuangan -->
+                <div class="dark-card p-5 md:p-6 rounded-[28px] lg:col-span-2 flex flex-col justify-between">
                     <div class="flex flex-wrap justify-between items-start mb-4 border-b border-[#1a3365] pb-3 gap-2">
                         <div>
                             <h3 class="text-lg font-bold text-white">Cash Flow Trend</h3>
@@ -595,7 +616,7 @@
                         <canvas id="grafikKeuangan"></canvas>
                     </div>
 
-                    <!-- Banner Ringkasan Arus Kas di Bawah Grafik (Bergaya Banner "Your Credit Limit" di Screen 2) -->
+                    <!-- Banner Ringkasan Arus Kas di Bawah Grafik -->
                     <div class="highlight-banner-card rounded-[22px] p-4 mt-4 flex items-center justify-between gap-3">
                         <div class="flex items-center gap-3">
                             <div id="rasio-kas-badge" class="w-11 h-11 rounded-full bg-[#071329]/45 border-2 border-[#facc15] flex items-center justify-center text-xs font-bold text-[#facc15] shrink-0">
@@ -610,8 +631,8 @@
                     </div>
                 </div>
 
-                <!-- Form Input Manual sesuai kartu "Transfer / Add New Transaction" di Screen 3 -->
-                <div class="dark-card p-6 rounded-[28px]">
+                <!-- Form Input Manual -->
+                <div class="dark-card p-5 md:p-6 rounded-[28px]">
                     <h3 class="text-base font-bold text-white mb-1">Add New Transaction</h3>
                     <p class="text-xs text-slate-300 mb-4 border-b border-[#1a3365] pb-3">Catat pemasukan atau pengeluaran baru dengan cepat.</p>
                     <form id="form-transaksi" class="space-y-3.5">
@@ -643,7 +664,7 @@
             </div>
 
             <!-- Tabel Jurnal & Fitur Pilihan Metode Jurnal (WA Teks / File Excel ke WA) -->
-            <div class="dark-card p-6 rounded-[28px]">
+            <div class="dark-card p-5 md:p-6 rounded-[28px]">
                 <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 border-b border-[#1a3365] pb-4 gap-3">
                     <div>
                         <h3 class="text-base font-bold text-white">Recent Transactions (Jurnal Keuangan UMKM)</h3>
@@ -691,6 +712,63 @@
         </section>
 
     </main>
+
+    <!-- ============================================================ -->
+    <!-- BOTTOM NAVIGATION BAR KHUSUS MOBILE / HP ANDROID             -->
+    <!-- Desain melengkung dengan tombol bulat tengah sesuai gambar  -->
+    <!-- ============================================================ -->
+    <nav id="bottom-nav-mobile" class="md:hidden fixed bottom-0 inset-x-0 z-40 mobile-bottom-nav rounded-t-[28px] px-2 pt-2 pb-2.5">
+        <div class="max-w-md mx-auto grid grid-cols-5 items-end text-center">
+            
+            <!-- 1. Beranda (Tampilan Ringkasan sampai garis merah) -->
+            <button onclick="pindahTab('beranda')" id="bnav-btn-beranda" class="bnav-btn flex flex-col items-center justify-center py-1 text-[#facc15] transition">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M11.47 3.84a.75.75 0 011.06 0l8.69 8.69a.75.75 0 101.06-1.06l-8.689-8.69a2.25 2.25 0 00-3.182 0l-8.69 8.69a.75.75 0 001.061 1.06l8.69-8.69z" />
+                    <path d="M12 5.432l8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 01-.75-.75v-4.5a.75.75 0 00-.75-.75h-3a.75.75 0 00-.75.75V21a.75.75 0 01-.75.75H5.625a1.875 1.875 0 01-1.875-1.875v-6.198a2.29 2.29 0 00.091-.086L12 5.43z" />
+                </svg>
+                <span class="text-[10px] font-bold">Beranda</span>
+            </button>
+
+            <!-- 2. Stok Bahan Baku -->
+            <button onclick="pindahTab('stok')" id="bnav-btn-stok" class="bnav-btn relative flex flex-col items-center justify-center py-1 text-slate-300 hover:text-white transition">
+                <span id="bnav-badge-stok" class="hidden absolute top-0 right-3 bg-rose-500 text-white text-[9px] font-bold px-1.5 rounded-full">0</span>
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                </svg>
+                <span class="text-[10px] font-semibold">Stok</span>
+            </button>
+
+            <!-- 3. Tombol Bulat Tengah: Mode Berdagang & Kalkulator -->
+            <div class="flex flex-col items-center justify-center -mt-6">
+                <button onclick="pindahTab('berdagang')" id="bnav-btn-berdagang" class="nav-center-orb w-14 h-14 rounded-full flex items-center justify-center text-white transition active:scale-95">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                    </svg>
+                </button>
+                <span id="bnav-label-berdagang" class="text-[10px] font-semibold text-slate-300 mt-1">Kasir</span>
+            </div>
+
+            <!-- 4. Catatan Kasbon -->
+            <button onclick="pindahTab('kasbon')" id="bnav-btn-kasbon" class="bnav-btn relative flex flex-col items-center justify-center py-1 text-slate-300 hover:text-white transition">
+                <span id="bnav-badge-kasbon" class="hidden absolute top-0 right-3 bg-[#facc15] text-[#07142b] text-[9px] font-bold px-1.5 rounded-full">0</span>
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+                </svg>
+                <span class="text-[10px] font-semibold">Kasbon</span>
+            </button>
+
+            <!-- 5. Jurnal & Laporan -->
+            <button onclick="pindahTab('jurnal')" id="bnav-btn-jurnal" class="bnav-btn flex flex-col items-center justify-center py-1 text-slate-300 hover:text-white transition">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z" />
+                </svg>
+                <span class="text-[10px] font-semibold">Jurnal</span>
+            </button>
+
+        </div>
+        <!-- Garis Indikator Bawah ala Smartphone Modern seperti Gambar Referensi -->
+        <div class="w-28 h-1 rounded-full bg-white/15 mx-auto mt-2"></div>
+    </nav>
 
     <!-- ========================================== -->
     <!-- LOGIKA PROGRAM JAVASCRIPT                  -->
@@ -844,18 +922,79 @@
             }
         }
 
-        // 4. NAVIGASI ANTAR TAB
+        // 4. NAVIGASI ANTAR TAB (DESKTOP PILL BAR & MOBILE BOTTOM NAVIGATION BAR)
         function pindahTab(namaTab) {
-            const daftarTab = ['berdagang', 'stok', 'kasbon', 'jurnal'];
-            daftarTab.forEach(t => {
-                document.getElementById(`sec-${t}`).classList.add('hidden');
-                const btn = document.getElementById(`tab-btn-${t}`);
-                btn.className = "tab-btn flex-1 text-slate-300 hover:text-white hover:bg-[#0e2145] px-4 py-2.5 rounded-full whitespace-nowrap transition text-xs font-semibold text-center";
+            const daftarHalaman = ['berdagang', 'stok', 'kasbon', 'jurnal'];
+            const secBeranda = document.getElementById('sec-beranda');
+
+            // Atur visibilitas Ringkasan (sec-beranda):
+            // Di HP: Hanya muncul saat tab 'beranda' dipilih (berhenti tepat di garis merah)
+            // Di Desktop (md:): Selalu muncul di atas (md:grid)
+            if (namaTab === 'beranda') {
+                secBeranda.className = "grid grid-cols-1 lg:grid-cols-12 gap-4 md:gap-5 mb-2 md:mb-6 items-stretch";
+            } else {
+                secBeranda.className = "hidden md:grid grid-cols-1 lg:grid-cols-12 gap-4 md:gap-5 mb-2 md:mb-6 items-stretch";
+            }
+
+            // Reset semua section halaman & tombol tab desktop
+            daftarHalaman.forEach(t => {
+                const secEl = document.getElementById(`sec-${t}`);
+                secEl.classList.add('hidden');
+                secEl.classList.remove('md:block');
+
+                const btnDesktop = document.getElementById(`tab-btn-${t}`);
+                if (btnDesktop) {
+                    btnDesktop.className = "tab-btn flex-1 text-slate-300 hover:text-white hover:bg-[#0e2145] px-4 py-2.5 rounded-full whitespace-nowrap transition text-xs font-semibold text-center";
+                }
             });
 
-            document.getElementById(`sec-${namaTab}`).classList.remove('hidden');
-            const activeBtn = document.getElementById(`tab-btn-${namaTab}`);
-            activeBtn.className = "tab-btn flex-1 bg-[#112854] text-[#facc15] border border-[#facc15]/40 px-4 py-2.5 rounded-full shadow-sm whitespace-nowrap transition font-bold text-xs text-center";
+            // Tampilkan halaman aktif
+            if (namaTab === 'beranda') {
+                // Di mobile hanya tampilkan Beranda; di Desktop tampilkan Kasir Cepat sebagai default
+                const secKasir = document.getElementById('sec-berdagang');
+                secKasir.classList.add('hidden', 'md:block');
+                const btnDesktopKasir = document.getElementById('tab-btn-berdagang');
+                if (btnDesktopKasir) {
+                    btnDesktopKasir.className = "tab-btn flex-1 bg-[#112854] text-[#facc15] border border-[#facc15]/40 px-4 py-2.5 rounded-full shadow-sm whitespace-nowrap transition font-bold text-xs text-center";
+                }
+            } else {
+                const activeSec = document.getElementById(`sec-${namaTab}`);
+                if (activeSec) {
+                    activeSec.classList.remove('hidden');
+                }
+                const activeBtnDesktop = document.getElementById(`tab-btn-${namaTab}`);
+                if (activeBtnDesktop) {
+                    activeBtnDesktop.className = "tab-btn flex-1 bg-[#112854] text-[#facc15] border border-[#facc15]/40 px-4 py-2.5 rounded-full shadow-sm whitespace-nowrap transition font-bold text-xs text-center";
+                }
+            }
+
+            // Perbarui status aktif pada Bottom Navigation Bar Mobile
+            ['beranda', 'stok', 'kasbon', 'jurnal'].forEach(item => {
+                const bnavBtn = document.getElementById(`bnav-btn-${item}`);
+                if (!bnavBtn) return;
+                if (namaTab === item) {
+                    bnavBtn.classList.remove('text-slate-300');
+                    bnavBtn.classList.add('text-[#facc15]', 'font-bold');
+                } else {
+                    bnavBtn.classList.remove('text-[#facc15]', 'font-bold');
+                    bnavBtn.classList.add('text-slate-300');
+                }
+            });
+
+            // Atur tombol bulat tengah (Kasir) di Bottom Navigation Bar
+            const centerOrb = document.getElementById('bnav-btn-berdagang');
+            const centerLabel = document.getElementById('bnav-label-berdagang');
+            if (centerOrb && centerLabel) {
+                if (namaTab === 'berdagang') {
+                    centerOrb.classList.add('active-gold');
+                    centerLabel.className = "text-[10px] font-bold text-[#facc15] mt-1";
+                } else {
+                    centerOrb.classList.remove('active-gold');
+                    centerLabel.className = "text-[10px] font-semibold text-slate-300 mt-1";
+                }
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
 
             if (namaTab === 'jurnal') {
                 renderAplikasi();
@@ -967,7 +1106,6 @@
                 totalSementara += subTotal;
                 totalPorsi += (item.terjual || 0);
 
-                // Baris item kasir bergaya Transaction Row pada Screen 1
                 const card = document.createElement('div');
                 card.className = "p-4 rounded-[22px] dark-subcard flex justify-between items-center shadow-sm transition hover:border-[#38bdf8]/40";
                 card.innerHTML = `
@@ -1124,7 +1262,6 @@
                 const kritis = item.jumlah <= item.batas;
                 if (kritis) jumlahKritis++;
 
-                // Kartu Stok bergaya Category Card pada Screen 2
                 const card = document.createElement('div');
                 card.className = `p-4 rounded-[22px] border flex flex-col justify-between gap-3 ${kritis ? 'bg-rose-950/35 border-rose-700/60' : 'dark-subcard'}`;
                 card.innerHTML = `
@@ -1159,6 +1296,17 @@
             });
 
             document.getElementById('notif-stok').innerText = jumlahKritis > 0 ? `${jumlahKritis} Habis!` : daftarStok.length;
+
+            // Badge di Bottom Navigation Bar Mobile
+            const bnavStok = document.getElementById('bnav-badge-stok');
+            if (bnavStok) {
+                if (jumlahKritis > 0) {
+                    bnavStok.innerText = jumlahKritis;
+                    bnavStok.classList.remove('hidden');
+                } else {
+                    bnavStok.classList.add('hidden');
+                }
+            }
         }
 
         // 8. FITUR PENCATAT KASBON / PIUTANG
@@ -1245,6 +1393,17 @@
 
             document.getElementById('total-kasbon-card').innerText = formatRupiah(totalPiutang);
             document.getElementById('notif-kasbon').innerText = daftarKasbon.length;
+
+            // Badge di Bottom Navigation Bar Mobile
+            const bnavKasbon = document.getElementById('bnav-badge-kasbon');
+            if (bnavKasbon) {
+                if (daftarKasbon.length > 0) {
+                    bnavKasbon.innerText = daftarKasbon.length;
+                    bnavKasbon.classList.remove('hidden');
+                } else {
+                    bnavKasbon.classList.add('hidden');
+                }
+            }
         }
 
         // 9. JURNAL TRANSAKSI & GRAFIK CASH FLOW TREND
@@ -1343,7 +1502,7 @@
             updateGrafik();
         }
 
-        // Grafik Smooth Area Line Chart seperti "Cash Flow Trend / History" pada Gambar
+        // Grafik Smooth Area Line Chart seperti "Cash Flow Trend / History"
         function updateGrafik() {
             const canvas = document.getElementById('grafikKeuangan');
             if (!canvas) return;
@@ -1351,7 +1510,6 @@
 
             if (chartInstance) chartInstance.destroy();
 
-            // Kelompokkan data pemasukan & pengeluaran per tanggal secara kronologis
             const mapTanggal = {};
             const urutKronologis = [...daftarTransaksi].sort((a, b) => new Date(a.tanggal) - new Date(b.tanggal));
 
@@ -1370,7 +1528,6 @@
             let dataMasuk = labels.map(tgl => mapTanggal[tgl].masuk);
             let dataKeluar = labels.map(tgl => mapTanggal[tgl].keluar);
 
-            // Jika belum ada transaksi atau baru 1 tanggal, tambahkan titik awal agar kurva terlihat indah
             if (labels.length === 0) {
                 labels = ['Awal', 'Hari Ini'];
                 dataMasuk = [0, 0];
@@ -1381,12 +1538,10 @@
                 dataKeluar.unshift(0);
             }
 
-            // Buat gradien biru elektrik glowing di bawah garis Pemasukan
             const gradientMasuk = ctx.createLinearGradient(0, 0, 0, 260);
             gradientMasuk.addColorStop(0, 'rgba(56, 189, 248, 0.42)');
             gradientMasuk.addColorStop(1, 'rgba(56, 189, 248, 0.0)');
 
-            // Buat gradien putih/silver halus di bawah garis Pengeluaran
             const gradientKeluar = ctx.createLinearGradient(0, 0, 0, 260);
             gradientKeluar.addColorStop(0, 'rgba(226, 232, 240, 0.22)');
             gradientKeluar.addColorStop(1, 'rgba(226, 232, 240, 0.0)');
@@ -1531,7 +1686,6 @@
             const namaPemilik = profilUser ? profilUser.nama : '-';
             const tanggalCetak = new Date().toLocaleDateString('id-ID');
 
-            // Susun struktur baris Excel agar rapi
             const dataRows = [
                 [`LAPORAN JURNAL KEUANGAN - ${namaUsaha.toUpperCase()}`],
                 [`Nama Pemilik: ${namaPemilik}`, "", `Tanggal Unduh: ${tanggalCetak}`],
@@ -1584,14 +1738,12 @@
 
             const namaFile = `Jurnal_${namaUsaha.replace(/\s+/g, '_')}_${new Date().toISOString().slice(0,10)}.xlsx`;
 
-            // Konversi Workbook ke Binary Array lalu ke File Object agar bisa dikirim langsung ke WhatsApp
             const wbout = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
             const blob = new Blob([wbout], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
             const fileExcel = new File([blob], namaFile, { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
 
             const pesanPengantar = `📊 *Laporan Jurnal Excel ${namaUsaha}*\nPemilik: ${namaPemilik}\nTotal Pemasukan: ${formatRupiah(totalMasuk)}\nTotal Pengeluaran: ${formatRupiah(totalKeluar)}\nSaldo Bersih: ${formatRupiah(saldoAkhir)}`;
 
-            // Cek apakah perangkat mendukung pengiriman file langsung (Web Share API Level 2 di HP/Tablet/Browser Modern)
             if (navigator.canShare && navigator.canShare({ files: [fileExcel] })) {
                 try {
                     await navigator.share({
@@ -1601,12 +1753,10 @@
                     });
                     return;
                 } catch (err) {
-                    if (err.name === 'AbortError') return; // User membatalkan pilihan share
+                    if (err.name === 'AbortError') return;
                 }
             }
 
-            // Fallback untuk Laptop/PC yang tidak mendukung Share File langsung:
-            // Otomatis unduh file Excel-nya dan langsung buka chat WhatsApp
             XLSX.writeFile(wb, namaFile);
             const pesanFallback = `${pesanPengantar}\n\n_(File Excel *${namaFile}* telah terunduh otomatis di perangkat Anda, silakan tarik/lampirkan file tersebut ke chat ini)_`;
             window.open(`https://wa.me/?text=${encodeURIComponent(pesanFallback)}`, '_blank');
@@ -1628,9 +1778,10 @@
             window.open(`https://wa.me/?text=${encodeURIComponent(pesanWA)}`, '_blank');
         }
 
-        // Jalankan saat pertama kali dibuka
+        // Jalankan saat pertama kali dibuka (Default Beranda di Mobile agar pas sampai garis merah)
         cekStatusLogin();
         renderAplikasi();
+        pindahTab('beranda');
     </script>
 </body>
 </html>
